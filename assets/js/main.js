@@ -36,58 +36,166 @@
   }), {rootMargin: "200px"});
   vids.forEach(v => vo.observe(v));
 
-  // Formulario (solo en la portada)
-  if (document.getElementById("form")) {
-    // Formulario
-    const USOS = {
-      "Casa": ["Chimenea","Estufa","Barbacoa"],
-      "Restaurante": ["Horno de leña","Parrilla / brasa","Asador"],
-      "Otro negocio": ["Horno de leña","Parrilla / brasa","Calefacción","Otro"]
-    };
-    const setPara = v => {
-      const r = document.querySelector('input[name="para"][value="' + v + '"]'); if (r) r.checked = true;
-      document.getElementById("f-negocio").hidden = v === "Casa";
-      document.getElementById("usos").innerHTML = USOS[v].map((u, i) =>
-        '<input type="radio" name="uso" id="u' + i + '" value="' + u + '"' + (i ? "" : " checked") + '><label for="u' + i + '">' + u + '</label>').join("");
-    };
-    document.querySelectorAll('input[name="para"]').forEach(r => r.addEventListener("change", () => setPara(r.value)));
-    setPara("Casa");
-    document.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => {
-      setPara(b.dataset.para);
-      document.getElementById("reservar").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
-    }));
+  // ===================== FORMULARIO DE PEDIDO =====================
+  // Se abre con el botón flotante de WhatsApp y con cualquier botón con data-pedido
+  const PROVINCIAS = ["A Coruña","Álava","Albacete","Alicante","Almería","Asturias","Ávila","Badajoz","Barcelona","Bizkaia","Burgos","Cáceres","Cádiz","Cantabria","Castellón","Ciudad Real","Córdoba","Cuenca","Gipuzkoa","Girona","Granada","Guadalajara","Huelva","Huesca","Jaén","La Rioja","León","Lleida","Lugo","Madrid","Málaga","Murcia","Navarra","Ourense","Palencia","Pontevedra","Salamanca","Segovia","Sevilla","Soria","Tarragona","Teruel","Toledo","Valencia","Valladolid","Zamora","Zaragoza"];
+  const USOS = {
+    "Casa": ["Chimenea","Estufa","Barbacoa"],
+    "Restaurante": ["Horno de leña","Parrilla / brasa","Asador"],
+    "Otro negocio": ["Horno de leña","Parrilla / brasa","Calefacción","Otro"]
+  };
+  document.body.insertAdjacentHTML("beforeend", `
+<dialog id="pedido" aria-labelledby="pdT">
+  <div class="ph">
+    <span class="wi"><svg><use href="#i-wa"/></svg></span>
+    <div><h3 id="pdT">Haz tu pedido</h3><p>Te llegará a WhatsApp listo para enviar</p></div>
+    <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+  </div>
+  <form id="form" novalidate>
+    <p class="sec">Tu pedido</p>
+    <div class="f">
+      <span class="t">¿Para dónde es la leña?</span>
+      <div class="chips">
+        <input type="radio" name="para" id="p1" value="Casa" checked><label for="p1">Para mi casa</label>
+        <input type="radio" name="para" id="p2" value="Restaurante"><label for="p2">Para mi restaurante</label>
+        <input type="radio" name="para" id="p3" value="Otro negocio"><label for="p3">Otro negocio</label>
+      </div>
+    </div>
+    <div class="f" id="f-negocio" hidden>
+      <label for="negocio">Nombre del restaurante o negocio</label>
+      <input id="negocio" autocomplete="organization" placeholder="Ej.: Asador La Brasa">
+    </div>
+    <div class="f">
+      <span class="t">¿Para qué la usarás?</span>
+      <div class="chips" id="usos"></div>
+    </div>
+    <div class="row">
+      <div class="f">
+        <label for="formato">Formato</label>
+        <select id="formato"><option>Sacos</option><option>Palé</option><option>A granel</option><option>No lo sé, aconsejadme</option></select>
+      </div>
+      <div class="f">
+        <label for="cantidad">Cantidad aproximada</label>
+        <input id="cantidad" placeholder="Ej.: 10 sacos, 1 palé">
+      </div>
+    </div>
 
-    const val = id => document.getElementById(id).value.trim();
-    document.getElementById("form").addEventListener("submit", e => {
-      e.preventDefault();
-      const nombre = val("nombre"), cp = val("cp");
-      const okN = !!nombre, okC = /^\d{5}$/.test(cp), okP = document.getElementById("priv").checked;
-      document.getElementById("f-nombre").classList.toggle("bad", !okN);
-      document.getElementById("f-cp").classList.toggle("bad", !okC);
-      document.getElementById("f-priv").classList.toggle("bad", !okP);
-      if (!okN || !okC || !okP) { document.querySelector(".bad input").focus(); return; }
-      const para = document.querySelector('input[name="para"]:checked').value;
-      const uso = (document.querySelector('input[name="uso"]:checked') || {}).value || "";
-      const lines = [
-        "¡Hola! Quiero reservar leña de encina 🔥", "",
-        "• Para: " + para,
-        para !== "Casa" && val("negocio") ? "• Negocio: " + val("negocio") : null,
-        "• Uso: " + uso,
-        "• Formato: " + val("formato"),
-        val("cantidad") ? "• Cantidad: " + val("cantidad") : null,
-        "• Nombre: " + nombre,
-        "• Código postal: " + cp,
-        val("localidad") ? "• Localidad: " + val("localidad") : null,
-        val("notas") ? "• Comentarios: " + val("notas") : null,
-        "", "¿Me decís precio y plazo de envío? Gracias."
-      ].filter(x => x !== null);
-      const url = waUrl(lines.join("\n"));
-      const link = document.createElement("a");
-      link.href = url; link.target = "_blank"; link.rel = "noopener";
-      document.body.appendChild(link); link.click(); link.remove();
-    });
-    ["nombre","cp","priv"].forEach(id => document.getElementById(id).addEventListener("input", e => e.target.closest(".f").classList.remove("bad")));
-  }
+    <p class="sec">Datos de entrega</p>
+    <div class="f" id="f-nombre">
+      <label for="nombre">Nombre y apellidos</label>
+      <input id="nombre" autocomplete="name" placeholder="Tu nombre">
+      <span class="err">Dinos tu nombre</span>
+    </div>
+    <div class="f" id="f-dir">
+      <label for="direccion">Dirección de entrega</label>
+      <input id="direccion" autocomplete="street-address" placeholder="Calle, número, piso…">
+      <span class="err">Indica la dirección de entrega</span>
+    </div>
+    <div class="row3">
+      <div class="f" id="f-cp">
+        <label for="cp">Código postal</label>
+        <input id="cp" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="41001">
+        <span class="err">5 cifras</span>
+      </div>
+      <div class="f" id="f-loc">
+        <label for="localidad">Localidad</label>
+        <input id="localidad" autocomplete="address-level2" placeholder="Ej.: Sevilla">
+        <span class="err">Indica la localidad</span>
+      </div>
+    </div>
+    <div class="row">
+      <div class="f" id="f-prov">
+        <label for="provincia">Provincia</label>
+        <select id="provincia"><option value="">Elige provincia</option>${PROVINCIAS.map(p => "<option>" + p + "</option>").join("")}</select>
+        <span class="err">Elige la provincia</span>
+      </div>
+      <div class="f">
+        <label for="cuando">¿Cuándo la necesitas?</label>
+        <select id="cuando"><option>Lo antes posible</option><option>Esta semana</option><option>La próxima semana</option><option>Este mes</option><option>Sin prisa</option></select>
+      </div>
+    </div>
+    <div class="f">
+      <label for="notas">Comentarios <span class="opt">(opcional)</span></label>
+      <textarea id="notas" placeholder="Acceso para el camión, horario de entrega, dudas…"></textarea>
+    </div>
+    <div class="f" id="f-priv">
+      <label class="chk"><input type="checkbox" id="priv"> <span>He leído y acepto la <button type="button" class="lnk" data-legal="privacidad">política de privacidad</button>.</span></label>
+      <span class="err">Necesitamos que aceptes la política de privacidad</span>
+    </div>
+  </form>
+  <div class="pf">
+    <button class="btn wa" type="submit" form="form"><svg><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</button>
+    <p class="fine">Sin compromiso. Te confirmamos precio y plazo antes de preparar el pedido.</p>
+  </div>
+</dialog>`);
+
+  const pedido = document.getElementById("pedido");
+  const setPara = v => {
+    const r = pedido.querySelector('input[name="para"][value="' + v + '"]'); if (r) r.checked = true;
+    document.getElementById("f-negocio").hidden = v === "Casa";
+    document.getElementById("usos").innerHTML = USOS[v].map((u, i) =>
+      '<input type="radio" name="uso" id="u' + i + '" value="' + u + '"' + (i ? "" : " checked") + '><label for="u' + i + '">' + u + '</label>').join("");
+  };
+  pedido.querySelectorAll('input[name="para"]').forEach(r => r.addEventListener("change", () => setPara(r.value)));
+  setPara("Casa");
+
+  const openPedido = para => {
+    if (para && USOS[para]) setPara(para);
+    if (!pedido.open) pedido.showModal();
+    pedido.querySelector("form").scrollTop = 0;
+  };
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-pedido]");
+    if (!t) return;
+    e.preventDefault();
+    openPedido(t.dataset.pedido);
+  });
+  pedido.addEventListener("click", e => { if (e.target === pedido) pedido.close(); });
+
+  const val = id => document.getElementById(id).value.trim();
+  const checks = [
+    ["f-nombre", () => !!val("nombre")],
+    ["f-dir", () => !!val("direccion")],
+    ["f-cp", () => /^\d{5}$/.test(val("cp"))],
+    ["f-loc", () => !!val("localidad")],
+    ["f-prov", () => !!val("provincia")],
+    ["f-priv", () => document.getElementById("priv").checked]
+  ];
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    let first = null;
+    checks.forEach(([id, ok]) => { const bad = !ok(); document.getElementById(id).classList.toggle("bad", bad); if (bad && !first) first = id; });
+    if (first) { const el = document.querySelector("#" + first + " input, #" + first + " select"); el.focus(); el.scrollIntoView({block: "center"}); return; }
+    const para = pedido.querySelector('input[name="para"]:checked').value;
+    const uso = (pedido.querySelector('input[name="uso"]:checked') || {}).value || "";
+    const cliente = para === "Casa" ? "Particular" : para + (val("negocio") ? " · " + val("negocio") : "");
+    const lines = [
+      "🔥 *NUEVO PEDIDO DE LEÑA DE ENCINA*",
+      "",
+      "*Cliente:* " + cliente,
+      "*Uso:* " + uso,
+      "*Formato:* " + val("formato"),
+      val("cantidad") ? "*Cantidad:* " + val("cantidad") : null,
+      "*¿Cuándo?:* " + val("cuando"),
+      "",
+      "📍 *DATOS DE ENTREGA*",
+      "*Nombre:* " + val("nombre"),
+      "*Dirección:* " + val("direccion"),
+      "*CP y localidad:* " + val("cp") + " " + val("localidad"),
+      "*Provincia:* " + val("provincia"),
+      val("notas") ? "" : null,
+      val("notas") ? "📝 *Comentarios:* " + val("notas") : null,
+      "",
+      "¿Me podéis confirmar precio y plazo de entrega? ¡Gracias!"
+    ].filter(x => x !== null);
+    const url = waUrl(lines.join("\n"));
+    const link = document.createElement("a");
+    link.href = url; link.target = "_blank"; link.rel = "noopener";
+    document.body.appendChild(link); link.click(); link.remove();
+    pedido.close();
+  });
+  pedido.addEventListener("input", e => { const f = e.target.closest(".f"); if (f) f.classList.remove("bad"); });
+  pedido.addEventListener("change", e => { const f = e.target.closest(".f"); if (f) f.classList.remove("bad"); });
 
   document.getElementById("y").textContent = new Date().getFullYear();
 

@@ -270,3 +270,52 @@ dialog::backdrop{background:rgba(18,11,7,.7);backdrop-filter:blur(3px)}
 .sw input:disabled+i{opacity:.6}
 .sw input:focus-visible+i{outline:3px solid var(--flame);outline-offset:2px}
 .df{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:0 28px 26px}
+
+/* ===== Botón de pedido (sin icono de WhatsApp) ===== */
+.order-btn{background:var(--ember);color:#fff}
+.order-btn:hover{background:#cf4514}
+.btn.big{min-height:62px;padding:0 34px;font-size:1.08rem}
+.top .btn.order-btn svg{width:18px;height:18px}
+
+/* ===== Sección "Haz tu pedido" ===== */
+.order{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,5vw,72px);align-items:center;background:var(--night);color:var(--cream);border-radius:28px;padding:clamp(32px,5vw,64px);position:relative;overflow:hidden}
+.order::after{content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(245,154,35,.35),transparent 70%);pointer-events:none}
+.order>*{position:relative;z-index:1}
+.order h2{color:#fff}
+.order .kicker{color:var(--flame)}
+.order .lead{color:#d8c4b0}
+.ochk{list-style:none;display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px}
+.ochk li{display:flex;gap:8px;align-items:center;font-weight:500;color:#f1e3d3}
+.ochk svg{width:18px;height:18px;color:var(--flame)}
+.oact{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.ophone{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#cdb9a5;font-size:.95rem}
+.ophone svg{width:18px;height:18px;color:var(--flame)}
+.ophone a{color:#fff;font-weight:600}
+@media (max-width:900px){.order{grid-template-columns:minmax(0,1fr)}.oact .btn{width:100%}}
+
+/* ===== Formulario emergente de pedido ===== */
+#pedido{width:min(640px,calc(100% - 24px));max-height:calc(100dvh - 32px);border-radius:24px;padding:0;display:none;flex-direction:column}
+#pedido[open]{display:flex}
+#pedido .ph{display:flex;gap:14px;align-items:center;padding:20px 24px;background:var(--night);color:var(--cream);flex:none}
+#pedido .ph .wi{width:46px;height:46px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex:none}
+#pedido .ph .wi svg{width:26px;height:26px;color:#fff}
+#pedido .ph h3{font-size:1.6rem;color:#fff;line-height:1}
+#pedido .ph p{font-size:.88rem;color:#cdb9a5;margin-top:4px}
+#pedido .ph .x{margin-left:auto;background:rgba(248,242,233,.1);color:#fff}
+#pedido form{border:0;border-radius:0;box-shadow:none;padding:22px 24px 8px;overflow-y:auto;flex:1}
+#pedido .sec{font:600 .78rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);margin:8px 0 12px;display:flex;align-items:center;gap:10px}
+#pedido .sec::after{content:"";flex:1;height:1px;background:var(--line)}
+#pedido .row3{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:16px}
+#pedido .pf{flex:none;padding:14px 24px 20px;border-top:1px solid var(--line);background:#fff}
+#pedido .pf .btn{width:100%;min-height:56px;margin:0}
+#pedido .pf .fine{margin-top:8px}
+#pedido .wa svg{width:22px;height:22px}
+.opt{font-weight:400;color:var(--muted);font-size:.85rem}
+@media (max-width:560px){
+  #pedido{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+  #pedido .row3{grid-template-columns:minmax(0,1fr);gap:0}
+}
+.f.bad select{border-color:#b3261e}
+
+dialog{margin:auto}
+@media (max-width:560px){#pedido{margin:0}}
