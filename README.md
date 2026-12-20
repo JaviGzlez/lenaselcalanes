@@ -1,6 +1,6 @@
 # Leñas El Calañés — web
 
-Web estática de **Leñas El Calañés**: venta de leña de encina para restaurantes y hogares, con reservas por WhatsApp (600 38 83 54) y envíos a toda la España peninsular.
+Web estática de **Leñas El Calañés**: venta de leña de encina para restaurantes y hogares, con reservas por WhatsApp (654 799 385) y envíos a toda la España peninsular.
 
 No usa frameworks ni compilación: es HTML, CSS y JavaScript. Se puede subir tal cual a GitHub Pages, Netlify, Vercel o cualquier hosting.
 

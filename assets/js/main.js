@@ -1,6 +1,6 @@
 /* Leñas El Calañés — script principal */
 {
-  const PHONE = "34600388354";
+  const PHONE = "34654799385";
   const waUrl = t => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(t);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -40,7 +40,7 @@
   // Se abre con el botón flotante de WhatsApp y con cualquier botón con data-pedido
   const PROVINCIAS = ["A Coruña","Álava","Albacete","Alicante","Almería","Asturias","Ávila","Badajoz","Barcelona","Bizkaia","Burgos","Cáceres","Cádiz","Cantabria","Castellón","Ciudad Real","Córdoba","Cuenca","Gipuzkoa","Girona","Granada","Guadalajara","Huelva","Huesca","Jaén","La Rioja","León","Lleida","Lugo","Madrid","Málaga","Murcia","Navarra","Ourense","Palencia","Pontevedra","Salamanca","Segovia","Sevilla","Soria","Tarragona","Teruel","Toledo","Valencia","Valladolid","Zamora","Zaragoza"];
   const USOS = {
-    "Casa": ["Chimenea","Estufa","Barbacoa"],
+    "Casa": ["Chimenea abierta","Chimenea cerrada","Cassette / insert","Estufa","Barbacoa","Horno de leña"],
     "Restaurante": ["Horno de leña","Parrilla / brasa","Asador"],
     "Otro negocio": ["Horno de leña","Parrilla / brasa","Calefacción","Otro"]
   };
@@ -75,9 +75,13 @@
         <select id="formato"><option>Sacos</option><option>Palé</option><option>A granel</option><option>No lo sé, aconsejadme</option></select>
       </div>
       <div class="f">
+        <label for="tamano">Tamaño de la leña</label>
+        <select id="tamano"><option>Aconsejadme</option><option>Pequeño</option><option>Mediano</option><option>Grande</option><option>Variado</option></select>
+      </div>
+    </div>
+    <div class="f">
         <label for="cantidad">Cantidad aproximada</label>
         <input id="cantidad" placeholder="Ej.: 10 sacos, 1 palé">
-      </div>
     </div>
 
     <p class="sec">Datos de entrega</p>
@@ -170,11 +174,12 @@
     const uso = (pedido.querySelector('input[name="uso"]:checked') || {}).value || "";
     const cliente = para === "Casa" ? "Particular" : para + (val("negocio") ? " · " + val("negocio") : "");
     const lines = [
-      "🔥 *NUEVO PEDIDO DE LEÑA DE ENCINA*",
+      "🔥 *NUEVO PEDIDO · LEÑA DE ENCINA GOURMET*",
       "",
       "*Cliente:* " + cliente,
       "*Uso:* " + uso,
       "*Formato:* " + val("formato"),
+      "*Tamaño:* " + val("tamano"),
       val("cantidad") ? "*Cantidad:* " + val("cantidad") : null,
       "*¿Cuándo?:* " + val("cuando"),
       "",
@@ -210,14 +215,15 @@
   // ===================== DATOS DEL NEGOCIO =====================
   // Rellena estos datos y se actualizan solos en el pie y en los textos legales.
   const DATOS = {
-    empresa:   "",                 // Nombre o razón social del titular, p. ej. "Juan Pérez García" o "Leñas El Calañés S.L."
+    empresa:   "Leñas El Calañes S.L.",
     marca:     "Leñas El Calañés",
-    nif:       "",                 // NIF / CIF
-    direccion: "",                 // Calle, número, CP, localidad y provincia
+    nif:       "B13735212",
+    direccion: "C/ Barrios, 38 · 21300 Calañas (Huelva)",   // Domicilio social
+    tienda:    "Ctra. Gibraleón–Trigueros, frente al almacén de bombonas de Repsol",
     email:     "",                 // Correo de contacto
-    telefono:  "600 38 83 54",
+    telefono:  "654 799 385",
     horario:   "",                 // p. ej. "Lunes a sábado, 9:00–20:00"
-    registro:  "",                 // Solo si es sociedad: datos del Registro Mercantil
+    registro:  "",                 // Registro Mercantil de Huelva: tomo, folio, hoja H-… (pedir a la gestoría)
     web:       "",                 // Dominio, p. ej. "www.lenaselcalanes.es"
     facebook:  "",                 // URL completa de la página de Facebook
     instagram: "",                 // URL completa del perfil de Instagram
@@ -226,7 +232,7 @@
   // =============================================================
 
   const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const PEND = {empresa:"Titular pendiente",nif:"NIF pendiente",direccion:"Dirección pendiente",email:"Email pendiente",horario:"Horario pendiente",registro:"Datos registrales pendientes",web:"esta web"};
+  const PEND = {tienda:"Ctra. Gibraleón–Trigueros",empresa:"Titular pendiente",nif:"NIF pendiente",direccion:"Dirección pendiente",email:"Email pendiente",horario:"Horario pendiente",registro:"Datos registrales pendientes",web:"esta web"};
   const D = k => DATOS[k] ? esc(DATOS[k]) : '<span class="pend">' + (PEND[k] || "Pendiente") + '</span>';
 
   document.querySelectorAll("[data-c]").forEach(el => {
@@ -246,7 +252,7 @@
       <p class="upd">Última actualización: ${esc(DATOS.actualizado)}</p>
       <h4>1. Datos identificativos</h4>
       <p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos del titular de ${D("web")}:</p>
-      <ul><li>Titular: ${D("empresa")} (nombre comercial: ${esc(DATOS.marca)})</li><li>NIF/CIF: ${D("nif")}</li><li>Domicilio: ${D("direccion")}</li><li>Email: ${D("email")}</li><li>Teléfono / WhatsApp: ${esc(DATOS.telefono)}</li>${DATOS.registro ? `<li>Inscripción registral: ${esc(DATOS.registro)}</li>` : ""}</ul>
+      <ul><li>Titular: ${D("empresa")} (nombre comercial: ${esc(DATOS.marca)})</li><li>NIF/CIF: ${D("nif")}</li><li>Domicilio social: ${D("direccion")}</li><li>Punto de venta: ${D("tienda")}</li><li>Email: ${D("email")}</li><li>Teléfono / WhatsApp: ${esc(DATOS.telefono)}</li><li>Inscripción en el Registro Mercantil: ${D("registro")}</li></ul>
       <h4>2. Objeto</h4>
       <p>Esta web informa sobre la venta de leña de encina y permite solicitar pedidos a través de WhatsApp. La solicitud no constituye una compra: el precio, el envío y el plazo se confirman por WhatsApp antes de cerrar cualquier pedido.</p>
       <h4>3. Condiciones de uso</h4>
@@ -262,7 +268,7 @@
       <h4>Responsable del tratamiento</h4>
       <p>${D("empresa")} · NIF ${D("nif")} · ${D("direccion")} · ${D("email")} · ${esc(DATOS.telefono)}</p>
       <h4>Qué datos tratamos</h4>
-      <p>Los que nos facilitas al solicitar un pedido o escribirnos: nombre, código postal, localidad, nombre del negocio si lo indicas, teléfono de WhatsApp y los detalles de tu pedido.</p>
+      <p>Los que nos facilitas al solicitar un pedido o escribirnos: nombre y apellidos, dirección de entrega, código postal, localidad, provincia, nombre del negocio si lo indicas, teléfono de WhatsApp y los detalles de tu pedido.</p>
       <h4>Para qué los usamos</h4>
       <ul><li>Responder a tu solicitud y darte precio y plazo de entrega.</li><li>Gestionar el pedido, el envío y la facturación si se formaliza.</li><li>Atender tus consultas.</li></ul>
       <h4>Base legal</h4>
@@ -280,6 +286,7 @@
       <h4>Cookies que utiliza esta web</h4>
       <table><thead><tr><th>Nombre</th><th>Tipo</th><th>Finalidad</th><th>Duración</th></tr></thead><tbody>
       <tr><td>lec_consent</td><td>Propia · Necesaria</td><td>Recordar tu elección sobre cookies</td><td>12 meses</td></tr>
+      <tr><td>Google Maps</td><td>Terceros</td><td>Solo si pulsas «Ver mapa interactivo». Google puede instalar cookies propias.</td><td>Según Google</td></tr>
       <tr><td>—</td><td>Análisis</td><td>Solo si las aceptas. Actualmente no se usan.</td><td>—</td></tr>
       <tr><td>—</td><td>Marketing</td><td>Solo si las aceptas. Actualmente no se usan.</td><td>—</td></tr>
       </tbody></table>
@@ -296,6 +303,12 @@
     if (!legal.open) legal.showModal();
     legal.querySelector(".db").scrollTop = 0;
   };
+
+  // ===== Mapa (solo se carga al pulsar, para no instalar cookies de Google sin permiso) =====
+  const lm = document.getElementById("loadMap");
+  if (lm) lm.addEventListener("click", () => {
+    document.getElementById("map").innerHTML = '<iframe title="Mapa: Leñas El Calañés, carretera Gibraleón–Trigueros" src="https://www.google.com/maps?q=37.3745451,-6.9279644&z=16&hl=es&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+  });
 
   // ===== Consentimiento de cookies =====
   const KEY = "lec_consent";

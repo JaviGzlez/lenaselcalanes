@@ -319,3 +319,52 @@ dialog::backdrop{background:rgba(18,11,7,.7);backdrop-filter:blur(3px)}
 
 dialog{margin:auto}
 @media (max-width:560px){#pedido{margin:0}}
+
+/* ===== Leña gourmet ===== */
+.sign{margin-top:26px;font:400 1.35rem/1.25 Anton,sans-serif;color:var(--flame);letter-spacing:.01em}
+
+/* ===== Para cada chimenea ===== */
+#chimeneas{background:var(--cream)}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kind{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start;transition:transform .2s,box-shadow .2s,border-color .2s}
+.kind:hover{transform:translateY(-3px);border-color:var(--flame);box-shadow:0 20px 40px -30px rgba(74,35,15,.6)}
+.kind svg{grid-row:1/3;width:52px;height:52px;color:var(--ember)}
+.kind b{font:400 1.35rem/1.15 Anton,sans-serif;color:var(--bark)}
+.kind span{color:var(--muted);font-size:.95rem}
+.sizes{margin-top:28px;background:var(--night);color:var(--cream);border-radius:22px;padding:28px 32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:22px 32px;align-items:end}
+.sz i{display:block;height:16px;width:var(--w);border-radius:8px;background:repeating-linear-gradient(90deg,#8a4a22 0 10px,#a85d2c 10px 18px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);margin-bottom:12px;position:relative}
+.sz i::after{content:"";position:absolute;right:0;top:0;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#f3c48a 0 25%,#d9944f 26% 45%,#b8723a 46% 65%,#8a4a22 66%)}
+.sz b{display:block;font:400 1.3rem/1 Anton,sans-serif;color:#fff}
+.sz span{font-size:.88rem;color:#cdb9a5}
+@media (max-width:1000px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.sizes{grid-template-columns:repeat(3,minmax(0,1fr))}.sizes .btn{grid-column:1/-1;justify-self:start}}
+@media (max-width:640px){.kinds{grid-template-columns:minmax(0,1fr)}.sizes{grid-template-columns:minmax(0,1fr)}.sizes .btn{width:100%}}
+
+/* ===== Dónde estamos ===== */
+#donde{background:var(--paper)}
+.where{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,5vw,72px);align-items:center}
+.where .slist{margin-top:28px}
+.where .slist a{color:var(--bark);font-weight:600}
+.where .ctas{margin-top:28px}
+.btn.ghost{border:1.5px solid var(--bark);color:var(--bark);background:transparent}
+.btn.ghost:hover{background:var(--bark);color:#fff}
+.map{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3.4;background:
+  radial-gradient(circle at 52% 48%,rgba(232,84,31,.35),transparent 22%),
+  linear-gradient(118deg,transparent 47%,#4b3427 47% 49.5%,#f1b46a 49.5% 50%,#4b3427 50% 52.5%,transparent 52.5%),
+  linear-gradient(28deg,transparent 64%,#3a281e 64% 65.5%,transparent 65.5%),
+  linear-gradient(160deg,transparent 22%,#3a281e 22% 23%,transparent 23%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 38px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 38px),
+  #221812;box-shadow:0 30px 70px -40px rgba(0,0,0,.7)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--cream);padding:24px}
+.mapc .pin{width:58px;height:58px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ember);display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(232,84,31,.8);margin-bottom:14px}
+.mapc .pin svg{width:26px;height:26px;color:#fff;transform:rotate(45deg)}
+.mapc b{font:400 1.6rem/1 Anton,sans-serif;color:#fff}
+.mapc>span{color:#d8c4b0}
+.mapc .btn{margin-top:16px}
+.mapc small{color:#a8927e;font-size:.8rem;margin-top:6px}
+@media (max-width:900px){.where{grid-template-columns:minmax(0,1fr)}}
+.mapc::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 38% at 50% 50%,rgba(26,18,13,.92),rgba(26,18,13,0) 100%);z-index:-1}
+.mapc{z-index:0}
+@media (max-width:1180px){.menu{gap:18px}.menu a{font-size:.9rem}}
+@media (max-width:900px){.head{gap:14px}}
