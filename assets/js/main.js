@@ -220,9 +220,9 @@
     nif:       "B13735212",
     direccion: "C/ Barrios, 38 · 21300 Calañas (Huelva)",   // Domicilio social
     tienda:    "Ctra. Gibraleón–Trigueros, frente al almacén de bombonas de Repsol",
-    email:     "",                 // Correo de contacto
+    email:     "",                 // Sin correo: se deja vacío y no se muestra
     telefono:  "654 799 385",
-    horario:   "",                 // p. ej. "Lunes a sábado, 9:00–20:00"
+    horario:   "Lunes a sábado, 08:00–20:00 · Domingo cerrado",
     registro:  "",                 // Registro Mercantil de Huelva: tomo, folio, hoja H-… (pedir a la gestoría)
     web:       "",                 // Dominio, p. ej. "www.lenaselcalanes.es"
     facebook:  "",                 // URL completa de la página de Facebook
@@ -252,7 +252,7 @@
       <p class="upd">Última actualización: ${esc(DATOS.actualizado)}</p>
       <h4>1. Datos identificativos</h4>
       <p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos del titular de ${D("web")}:</p>
-      <ul><li>Titular: ${D("empresa")} (nombre comercial: ${esc(DATOS.marca)})</li><li>NIF/CIF: ${D("nif")}</li><li>Domicilio social: ${D("direccion")}</li><li>Punto de venta: ${D("tienda")}</li><li>Email: ${D("email")}</li><li>Teléfono / WhatsApp: ${esc(DATOS.telefono)}</li><li>Inscripción en el Registro Mercantil: ${D("registro")}</li></ul>
+      <ul><li>Titular: ${D("empresa")} (nombre comercial: ${esc(DATOS.marca)})</li><li>NIF/CIF: ${D("nif")}</li><li>Domicilio social: ${D("direccion")}</li><li>Punto de venta: ${D("tienda")}</li>${DATOS.email ? `<li>Email: ${esc(DATOS.email)}</li>` : ""}<li>Teléfono / WhatsApp: ${esc(DATOS.telefono)}</li><li>Inscripción en el Registro Mercantil: ${D("registro")}</li></ul>
       <h4>2. Objeto</h4>
       <p>Esta web informa sobre la venta de leña de encina y permite solicitar pedidos a través de WhatsApp. La solicitud no constituye una compra: el precio, el envío y el plazo se confirman por WhatsApp antes de cerrar cualquier pedido.</p>
       <h4>3. Condiciones de uso</h4>
@@ -266,7 +266,7 @@
     privacidad: () => ["Política de privacidad", `
       <p class="upd">Última actualización: ${esc(DATOS.actualizado)}</p>
       <h4>Responsable del tratamiento</h4>
-      <p>${D("empresa")} · NIF ${D("nif")} · ${D("direccion")} · ${D("email")} · ${esc(DATOS.telefono)}</p>
+      <p>${D("empresa")} · NIF ${D("nif")} · ${D("direccion")} · Tel. y WhatsApp ${esc(DATOS.telefono)}</p>
       <h4>Qué datos tratamos</h4>
       <p>Los que nos facilitas al solicitar un pedido o escribirnos: nombre y apellidos, dirección de entrega, código postal, localidad, provincia, nombre del negocio si lo indicas, teléfono de WhatsApp y los detalles de tu pedido.</p>
       <h4>Para qué los usamos</h4>
@@ -278,7 +278,7 @@
       <h4>A quién se comunican</h4>
       <p>No cedemos tus datos a terceros salvo obligación legal o cuando sea necesario para el envío (empresa de transporte). La comunicación se realiza a través de WhatsApp, servicio de WhatsApp Ireland Limited (grupo Meta), que puede implicar transferencias internacionales amparadas en las garantías adecuadas.</p>
       <h4>Tus derechos</h4>
-      <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a ${D("email")}. Si consideras que no se han atendido correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>`],
+      <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiéndonos por WhatsApp al ${esc(DATOS.telefono)} o por correo postal a ${D("direccion")}, indicando el derecho que quieres ejercer. Si consideras que no se han atendido correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>`],
     cookies: () => ["Política de cookies", `
       <p class="upd">Última actualización: ${esc(DATOS.actualizado)}</p>
       <h4>Qué son las cookies</h4>

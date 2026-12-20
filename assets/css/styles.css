@@ -368,3 +368,14 @@ dialog{margin:auto}
 .mapc{z-index:0}
 @media (max-width:1180px){.menu{gap:18px}.menu a{font-size:.9rem}}
 @media (max-width:900px){.head{gap:14px}}
+
+/* ===== Te la colocamos ===== */
+.place{background:var(--ember);color:#fff;padding:clamp(34px,4vw,48px) 0}
+.place .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
+.place .pic{width:76px;height:76px;border-radius:22px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.place .pic svg{width:42px;height:42px;color:#fff}
+.place h2{color:#fff;font-size:clamp(1.8rem,3.2vw,2.5rem)}
+.place p{color:#ffe6d6;margin-top:6px;max-width:62ch}
+.place .btn{background:var(--night);color:#fff}
+.place .btn:hover{background:#000}
+@media (max-width:800px){.place .wrap{grid-template-columns:minmax(0,1fr)}.place .btn{width:100%}}
